@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Bubble</title>
+    <style>
+        body{
+            border: 2px solid red;
+            margin:2px;
+        }
+        section{
+            border: 2px solid green;
+            margin:2px;
+        }
+        ol{
+            border: 2px solid purple ;
+            margin:2px;
+        }
+        li{
+            border: 2px solid blue;
+            margin:2px;
+        }
+    </style>
+</head>
+<body id="body">
+    <h1>Explore Event bubble</h1>
+    <section id="list-container">
+        <h3>List Of things</h3>
+        <!-- ul>li#item-$*6>lorem20 -->
+            <ol id="item-list">
+                <li id="item-1">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem fugiat provident, alias amet eos unde? Quia non dolor quasi aut.</li>
+                <li id="item-2">Eligendi, voluptatibus! Voluptatem et harum dignissimos dicta fugiat culpa ad, labore eius, repellendus, necessitatibus laborum cupiditate laboriosam sunt corporis explicabo.</li>
+                <li id="item-3">Eaque, cumque! Earum harum tempora animi enim, facilis deleniti nemo unde, consequuntur eos exercitationem sit iure odio voluptate, distinctio aperiam!</li>
+                <li id="item-4">Adipisci sapiente distinctio enim expedita a doloremque! Repellendus enim consequatur deserunt dolorum cupiditate vitae ullam at reiciendis cum, quos quae!</li>
+                <li id="item-5">Quam, voluptatum aliquid hic nisi debitis quos nostrum, omnis sint maiores deleniti nulla. At id quisquam doloribus mollitia, impedit voluptatibus.</li>
+                <li id="item-6">Totam ducimus debitis, unde quia nemo ut praesentium voluptates nulla sunt amet ad, ea eius perspiciatis tempore reprehenderit nam cumque.</li>
+            </ol>
+    </section>
+    <script>
+        //list item 2 click handler
+        document.getElementById('item-2')
+        .addEventListener('click',function(event){
+              console.log('item 2 click');
+            //   event.stopPropagation()
+              event.stopImmediatePropagation();
+        })
+        //list item 2 click handler
+        document.getElementById('item-2')
+        .addEventListener('click',function(event){
+              console.log('item 2 second click');
+              
+        })
+        //list item 2 click handler
+        document.getElementById('item-2')
+        .addEventListener('click',function(event){
+              console.log('item 2 third click');
+              
+        })
+        //ol click handler
+        document.getElementById('item-list')
+        .addEventListener('click',function(){
+              console.log('ol click');
+        })
+        //section click handler
+        document.getElementById('list-container')
+        .addEventListener('click',function(){
+              console.log('section click');
+        })
+        //body click handler
+        document.getElementById('body')
+        .addEventListener('click',function(){
+              console.log('body click');
+        })
+    </script>
+</body>
+</html>
